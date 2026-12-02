@@ -3,10 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#192e39" media="(max-width:760px), (max-width:950px) and (max-height:500px)">
 <meta name="theme-color" content="#788f99">
 <meta name="description" content="Anish Krishnan is a research engineer in San Francisco who builds trading systems at Jane Street and enjoys open-water swimming.">
 <title>Anish Krishnan</title>
 <style>
+@font-face {
+  font-family:"DM Sans";
+  src:url("fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight:100 1000;font-style:normal;font-display:swap;
+}
+@font-face {
+  font-family:"Source Serif 4";
+  src:url("fonts/source-serif-4-latin.woff2") format("woff2");
+  font-weight:200 900;font-style:normal;font-display:swap;
+}
 :root{color-scheme:light;--ink:#253832;--soft:#606b61;--line:#cdcfc3;--paper:#f6f4ed}
 *{box-sizing:border-box}
 html,body,main,figure,.stage{width:100%;height:100%;margin:0;overflow:hidden}
@@ -24,9 +35,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rend
   color:#fffaf0;
 }
 .bio {pointer-events:auto; width:min(24rem,40vw); max-height:100%; overflow:auto; scrollbar-width:thin}
-.bio {font-family:Georgia,serif;font-size:1.03rem;line-height:1.55;text-wrap:pretty}
-h1 {font-size:clamp(2.7rem,4.8vw,3.65rem);font-weight:500;line-height:1.1;margin:0 0 .28em}
+.bio {font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;font-size:1.03rem;line-height:1.55;text-wrap:pretty}
+h1 {font-family:"Anthropic Serif Text","Anthropic Serif","Source Serif 4",Georgia,serif;font-size:clamp(2.7rem,4.8vw,3.65rem);font-weight:500;line-height:1.1;margin:0 0 calc(.28em + .625rem)}
 .intro {margin:0}
+.location {white-space:nowrap}
 .bio-copy p {margin:1.1rem 0}
 .bio-copy a {color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .links {position:absolute;z-index:2;bottom:max(1.25rem,env(safe-area-inset-bottom));color:#263b3e;background:#f7f4ebf5;border:1px solid #29434a36;box-shadow:0 2px 8px #192f3924}
@@ -36,34 +48,58 @@ h1 {font-size:clamp(2.7rem,4.8vw,3.65rem);font-weight:500;line-height:1.1;margin
 .links a:hover {background:#dde3d9}
 .links a:focus-visible,.bio a:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
 @media (max-width:760px), (max-width:950px) and (max-height:500px){
-  html:not(.embed),html:not(.embed) body {height:auto;overflow:visible}
+  html:not(.embed),html:not(.embed) body {height:auto;overflow:visible;background:#192e39}
   html:not(.embed) main {
     --mobile-layout:1;
     --gutter:max(1.5rem,env(safe-area-inset-left),env(safe-area-inset-right),calc((100% - 34rem)/2));
     --intro-top:calc(env(safe-area-inset-top) + 2.25rem);
-    height:auto;min-height:100svh;overflow:clip;display:flex;flex-direction:column;
+    height:100svh;height:100dvh;overflow:clip;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
     padding-top:var(--intro-top);
-    background:#788f99;
+    background:#192e39;
   }
   .profile {position:relative;inset:auto;display:block;background:none;padding:0 var(--gutter)}
   .profile::before {
     content:"";position:absolute;z-index:-1;pointer-events:none;
-    inset:calc(0px - var(--intro-top)) 0 -6.5rem;
-    background:linear-gradient(to bottom,rgba(18,38,49,.92),rgba(18,38,49,.86) 39%,
-      rgba(18,38,49,.75) 62%,rgba(18,38,49,.60) 75%,rgba(18,38,49,.34) 86%,
-      rgba(18,38,49,.10) 95%,rgba(18,38,49,0));
+    inset:calc(0px - var(--intro-top)) 0 -1.75rem;
+    background:linear-gradient(to bottom,#192e39,rgba(25,46,57,.91) 30%,
+      rgba(21,42,53,.81) 57%,rgba(18,38,49,.70) 76%,rgba(18,38,49,.48) 88%,
+      rgba(18,38,49,.15) 96%,rgba(18,38,49,0));
   }
   .bio {width:100%;max-height:none;overflow:visible;font-size:1rem;line-height:1.4}
-  .bio h1 {font-size:clamp(2.25rem,8.5vw,3.1rem);margin-bottom:.15em}
+  .bio h1 {font-size:clamp(2.25rem,8.5vw,3.1rem);margin-bottom:calc(.15em + .5rem)}
   .bio-copy {margin-top:.9rem}
   .bio-copy p {margin:0 0 .65rem}
-  .links {position:relative;inset:auto;align-self:center;margin:.6rem 0 max(1rem,env(safe-area-inset-bottom));
-    max-width:calc(100% - 2 * max(1rem,env(safe-area-inset-left),env(safe-area-inset-right)));flex-wrap:wrap;padding:0 .15rem;border-radius:1.4rem}
-  .links a {gap:.3em;padding:.84rem clamp(.15rem,.95vw,.6rem)}
+  .links {position:relative;inset:auto;justify-self:center;align-self:end;margin:.35rem 0 max(1rem,env(safe-area-inset-bottom));
+    max-width:calc(100% - 2 * max(1rem,env(safe-area-inset-left),env(safe-area-inset-right)));flex-wrap:wrap;justify-content:center;column-gap:clamp(.3rem,1.7vw,.7rem);padding:0 .35rem;border-radius:1.4rem}
+  .links a {gap:.28em;min-height:44px;padding:.75rem clamp(.2rem,1.4vw,.55rem)}
+  .links .x-text {display:none}
+  .links .x-link {min-width:2rem;justify-content:center}
   html:not(.embed) main > figure {
-    position:static;flex:1 0 clamp(16rem,39svh,28rem);height:auto;
+    position:static;min-height:0;height:auto;
     overflow:hidden
   }
+}
+@media (max-width:760px) and (max-height:745px){
+  html:not(.embed) main {--intro-top:calc(env(safe-area-inset-top) + 1.15rem)}
+  .bio {line-height:1.32}
+  .bio h1 {font-size:2rem}
+  .bio-copy {margin-top:.55rem}
+  .bio-copy p {margin-bottom:.4rem}
+}
+@media (max-width:950px) and (max-height:500px) and (orientation:landscape){
+  html:not(.embed) main {--intro-top:max(.65rem,env(safe-area-inset-top));grid-template-columns:55% 45%;grid-template-rows:minmax(0,1fr) auto}
+  .profile {grid-area:1 / 1;align-self:center}
+  .profile::before {inset:-100vh -2rem;background:linear-gradient(90deg,#192e39ee 65%,transparent)}
+  .bio {font-size:.94rem;line-height:1.25;max-height:calc(100dvh - var(--intro-top) - max(1rem,env(safe-area-inset-bottom)) - 3.5rem);overflow:auto}
+  .bio h1 {font-size:1.8rem}
+  .bio-copy {margin-top:.4rem}
+  .bio-copy p {margin-bottom:.3rem}
+  main > figure {grid-area:1 / 2 / 3 / 3}
+  .links {grid-area:2 / 1}
+}
+@media (max-width:350px){
+  .links {column-gap:.3rem;max-width:calc(100% - 2 * max(.5rem,env(safe-area-inset-left),env(safe-area-inset-right)))}
+  .links a {padding-inline:.2rem}
 }
 @media(max-height:500px) and (min-width:951px) {.profile{padding-top:1rem;padding-bottom:4.5rem}.bio-copy p{margin:.5rem 0}h1{font-size:2.7rem}}
 html.embed .profile,html.embed .links{display:none}
@@ -74,7 +110,7 @@ html.embed .profile,html.embed .links{display:none}
   <div class="bio">
     <div class="greeting">
       <h1>Hi, I’m Anish!</h1>
-      <p class="intro">I’m a research engineer based in San Francisco, CA.</p>
+      <p class="intro">I’m a research engineer based in <span class="location">San Francisco, CA.</span></p>
     </div>
     <div class="bio-copy" id="bio-copy">
       <p>I build robust, performant trading systems and modeling infrastructure at <a href="https://www.janestreet.com/">Jane Street</a>.</p>
@@ -98,9 +134,9 @@ html.embed .profile,html.embed .links{display:none}
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
     GitHub
   </a>
-  <a href="https://x.com/anishtech1" aria-label="X, @anishtech1">
+  <a class="x-link" href="https://x.com/anishtech1" aria-label="X, @anishtech1">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 2.15h3.68l-8.04 9.19L24 21.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 2.15h7.6l5.24 6.93 6.06-6.93zM17.61 20h2.04L6.49 3.9H4.3L17.61 20z"/></svg>
-    X
+    <span class="x-text">X</span>
   </a>
   <a href="files/resume.pdf">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h9L20 8v13.5H5zM14 2.5V8h6"/><path d="M8 18c1.9-1.6 4.1-6.1 3.7-8.1-.5 2.9 2.9 6.1 5 6-1.8-1.4-6.4-.3-8.7 2.1z"/></g></svg>
@@ -120,8 +156,12 @@ const land=document.getElementById('landscape').getContext('2d');
 const scene=document.getElementById('motion').getContext('2d');
 let mobileLayout=false;
 let width=0,height=0,cols=0,rows=0,offsetX=0,offsetY=0,viewportHeight=0;
-const view={scale:.42,left:125,top:277};
-function project(x,y){return [x*view.scale+view.left+offsetX,y*view.scale+view.top+offsetY]}
+const view={scale:.42,left:125,top:277,islandShift:0};
+function project(x,y){
+ // Short portrait screens compress only the open water between the two shores.
+ const shift=view.islandShift*Math.max(0,Math.min(1,(300-y)/700));
+ return [x*view.scale+view.left+offsetX,(y+shift)*view.scale+view.top+offsetY];
+}
 function hash(x,y){
  let n=Math.imul(x,0x1f1f1f1f)^Math.imul(y,0x6c8e9cf5);
  n=Math.imul(n^(n>>>16),0x45d9f3b);
@@ -382,7 +422,8 @@ let coast,waters,waterImage,waterColors,gleams,waterFrame=-1;
 function drawTerrain(){
  seed=82366;
 base.save();base.translate(view.left+offsetX,view.top+offsetY);base.scale(view.scale,view.scale);
-island();shore();buoy(601,426);buoy(790,431);base.restore();
+base.save();base.translate(0,view.islandShift);island();base.restore();
+shore();buoy(601,426);buoy(790,431);base.restore();
 const terrainPixels=base.getImageData(0,0,width,height).data;
 coast=land.createImageData(cols,rows);
 for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
@@ -487,7 +528,8 @@ const bubbles=Array.from({length:84},()=>({start:rand(),spread:between(-1,1),off
 function swimmer(progress,seconds){
  const {x,y,angle}=position(progress),cx=Math.round(x/cell),cy=Math.round(y/cell);
  const cs=Math.cos(angle),sn=Math.sin(angle);
- const inkAt=(u,v,w,h,color)=>rect(scene,Math.round(cx+(u*cs-v*sn)*view.scale),Math.round(cy+(u*sn+v*cs)*view.scale),w,h,color);
+ const spriteScale=mobileLayout?Math.max(.58,view.scale*1.25):view.scale;
+ const inkAt=(u,v,w,h,color)=>rect(scene,Math.round(cx+(u*cs-v*sn)*spriteScale),Math.round(cy+(u*sn+v*cs)*spriteScale),w,h,color);
  for(const p of bubbles){
   const age=(p.start+seconds*.57)%1;
   const side=p.spread<0?-1:1,u=-13-age*25+p.offset,v=side*(2+age*(3+7*Math.abs(p.spread)))+Math.sin(age*6+p.offset)*1.3;
@@ -496,14 +538,14 @@ function swimmer(progress,seconds){
  }
  const frame=Math.floor(seconds*8.5)%strokes.length,sprite=strokes[frame];
  for(let dy=-22;dy<=22;dy++)for(let dx=-22;dx<=22;dx++){
-  const sx=originX+Math.round((dx*cs+dy*sn)/view.scale),sy=originY+Math.round((-dx*sn+dy*cs)/view.scale);
+  const sx=originX+Math.round((dx*cs+dy*sn)/spriteScale),sy=originY+Math.round((-dx*sn+dy*cs)/spriteScale);
   if(sx<0||sx>=spriteWidth||sy<0||sy>=spriteHeight)continue;
   if(sprite[sy*spriteWidth+sx])rect(scene,cx+dx+2,cy+dy+3,1,1,'#687e8e');
  }
  for(let dy=-22;dy<=22;dy++)for(let dx=-22;dx<=22;dx++){
-  const sx=originX+Math.round((dx*cs+dy*sn)/view.scale),sy=originY+Math.round((-dx*sn+dy*cs)/view.scale);
+  const sx=originX+Math.round((dx*cs+dy*sn)/spriteScale),sy=originY+Math.round((-dx*sn+dy*cs)/spriteScale);
   if(sx<0||sx>=spriteWidth||sy<0||sy>=spriteHeight)continue;
-  const ink=sprite[sy*spriteWidth+sx];if(ink)rect(scene,cx+dx,cy+dy,1,1,inks[ink]);
+  const ink=sprite[sy*spriteWidth+sx];if(ink)rect(scene,cx+dx,cy+dy,1,1,mobileLayout&&ink==='C'?'#f5a06d':inks[ink]);
  }
  const entry=frame<4?-1:1;
  if(frame%4<2){inkAt(13,entry*4,2,1,'#f0e9d7');inkAt(15,entry*3,1,1,'#d2d9cd')}
@@ -618,21 +660,23 @@ function resizeWorld(){
  viewportHeight=h;
  const nextW=Math.ceil((w+64)/256)*256,nextH=Math.max(768,Math.ceil((h+64)/192)*192);
  mobileLayout=getComputedStyle(stage).getPropertyValue('--mobile-layout').trim()==='1';
- let scale=.42;
+ let scale=.42,islandShift=0;
  const introSpace=document.documentElement.classList.contains('embed')?0:Math.min(120,Math.max(0,(nextW-900)*.25));
  let x=nextW/2-510+introSpace,y=nextH/2-300;
  if(mobileLayout){
   // Place the route inside the figure, between the bio and the link bar.
-  const crossingHeight=stage.parentElement.clientHeight;
-  scale=Math.min(.42,(crossingHeight-16)/1370,(w-24)/870);
-  x=nextW/2-view.left-850*scale;
-  const figureTop=stage.parentElement.getBoundingClientRect().top-stage.getBoundingClientRect().top;
-  y=nextH/2+figureTop+(crossingHeight-h)/2-view.top-35*scale;
+  const crossing=stage.parentElement.getBoundingClientRect(),page=stage.getBoundingClientRect();
+  const clearWater=Math.min(36,crossing.height*.08);
+  const space=Math.max(1,crossing.height-clearWater-12);
+  scale=Math.min(.52,space/780,Math.max(1,crossing.width-20)/820);
+  islandShift=Math.max(0,1220-space/scale);
+  x=nextW/2+(crossing.left-page.left)+(crossing.width-w)/2-view.left-850*scale;
+  y=nextH/2+(crossing.top-page.top)-h/2+clearWater+(630-islandShift)*scale-view.top;
  }
  x=Math.round(x/cell)*cell;y=Math.round(y/cell)*cell;
- if(nextW===width&&nextH===height&&scale===view.scale&&x===offsetX&&y===offsetY){paint();return}
+ if(nextW===width&&nextH===height&&scale===view.scale&&islandShift===view.islandShift&&x===offsetX&&y===offsetY){paint();return}
  width=nextW;height=nextH;cols=width/cell;rows=height/cell;
- view.scale=scale;offsetX=x;offsetY=y;
+ view.scale=scale;view.islandShift=islandShift;offsetX=x;offsetY=y;
  world.style.width=width+'px';world.style.height=height+'px';
  terrain.width=width;terrain.height=height;
  for(const layer of [water,land,scene]){layer.canvas.width=cols;layer.canvas.height=rows}
