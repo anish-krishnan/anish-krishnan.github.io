@@ -29,7 +29,6 @@ h1 {font-size:clamp(2.7rem,4.8vw,3.65rem);font-weight:500;line-height:1.1;margin
 .intro {margin:0}
 .bio-copy p {margin:1.1rem 0}
 .bio-copy a {color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
-.bio-copy > a {display:inline-block;padding:.25rem 0}
 .links {position:absolute;z-index:2;bottom:max(1.25rem,env(safe-area-inset-bottom));color:#263b3e;background:#f7f4ebf5;border:1px solid #29434a36;box-shadow:0 2px 8px #192f3924}
 .links {left:max(clamp(1.5rem,6vw,7rem),env(safe-area-inset-left));display:flex;align-items:center;padding:0 .45rem;border-radius:3rem}
 .links svg {width:1em;height:1em;flex:none;fill:currentColor}
@@ -40,24 +39,31 @@ h1 {font-size:clamp(2.7rem,4.8vw,3.65rem);font-weight:500;line-height:1.1;margin
   html:not(.embed),html:not(.embed) body {height:auto;overflow:visible}
   html:not(.embed) main {
     --mobile-layout:1;
-    --gutter:max(1.25rem,env(safe-area-inset-left),env(safe-area-inset-right));
+    --gutter:max(1.5rem,env(safe-area-inset-left),env(safe-area-inset-right),calc((100% - 34rem)/2));
+    --intro-top:calc(env(safe-area-inset-top) + 2.25rem);
     height:auto;min-height:100svh;overflow:clip;display:flex;flex-direction:column;
-    padding:max(1.25rem,env(safe-area-inset-top)) var(--gutter) max(1rem,env(safe-area-inset-bottom));
+    padding-top:var(--intro-top);
+    background:#788f99;
   }
-  main > figure {position:absolute;inset:0}
-  .profile {position:relative;inset:auto;flex:1;display:flex;align-items:stretch;background:none;padding:0;margin-bottom:1rem}
-  .bio {width:100%;max-height:none;overflow:visible;font-size:1rem;line-height:1.4;
-    display:grid;grid-template-rows:auto minmax(clamp(14.5rem,36svh,23rem),1fr) auto}
-  .greeting,.bio-copy {position:relative;isolation:isolate;width:100%;max-width:34rem;margin-inline:auto}
-  .greeting::before,.bio-copy::before {content:"";position:absolute;z-index:-1;pointer-events:none;left:-100vw;right:-100vw}
-  .greeting::before {top:-100vh;bottom:-1.3rem;background:linear-gradient(to top,transparent,#203740ed 2.4rem,#203740 100%)}
-  .bio-copy::before {top:-1.8rem;bottom:-100vh;background:linear-gradient(to bottom,transparent,#1c343deb 2rem,#182f3af5 100%)}
+  .profile {position:relative;inset:auto;display:block;background:none;padding:0 var(--gutter)}
+  .profile::before {
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    inset:calc(0px - var(--intro-top)) 0 -6.5rem;
+    background:linear-gradient(to bottom,rgba(18,38,49,.92),rgba(18,38,49,.86) 39%,
+      rgba(18,38,49,.75) 62%,rgba(18,38,49,.60) 75%,rgba(18,38,49,.34) 86%,
+      rgba(18,38,49,.10) 95%,rgba(18,38,49,0));
+  }
+  .bio {width:100%;max-height:none;overflow:visible;font-size:1rem;line-height:1.4}
   .bio h1 {font-size:clamp(2.25rem,8.5vw,3.1rem);margin-bottom:.15em}
-  .bio-copy {grid-row:3}
+  .bio-copy {margin-top:.9rem}
   .bio-copy p {margin:0 0 .65rem}
-  .links {position:relative;inset:auto;align-self:flex-start;margin-inline:-.45rem;
-    max-width:calc(100% + .9rem);flex-wrap:wrap;padding:0 .15rem;border-radius:1.4rem}
-  .links a {gap:.3em;padding:.84rem clamp(.25rem,1.35vw,.65rem)}
+  .links {position:relative;inset:auto;align-self:center;margin:.6rem 0 max(1rem,env(safe-area-inset-bottom));
+    max-width:calc(100% - 2 * max(1rem,env(safe-area-inset-left),env(safe-area-inset-right)));flex-wrap:wrap;padding:0 .15rem;border-radius:1.4rem}
+  .links a {gap:.3em;padding:.84rem clamp(.15rem,.95vw,.6rem)}
+  html:not(.embed) main > figure {
+    position:static;flex:1 0 clamp(16rem,39svh,28rem);height:auto;
+    overflow:hidden
+  }
 }
 @media(max-height:500px) and (min-width:951px) {.profile{padding-top:1rem;padding-bottom:4.5rem}.bio-copy p{margin:.5rem 0}h1{font-size:2.7rem}}
 html.embed .profile,html.embed .links{display:none}
@@ -75,10 +81,14 @@ html.embed .profile,html.embed .links{display:none}
       <p>Previously, I worked at <a href="https://www.citadelsecurities.com/">Citadel Securities</a> and <a href="https://about.meta.com/">Meta</a>.</p>
       <p>I studied computer science and information systems at <a href="https://www.cmu.edu/">Carnegie Mellon University</a>.</p>
       <p>Outside of work, I love open water swimming!</p>
-      <a href="files/resume.pdf">Resume</a>
     </div>
   </div>
 </header>
+<figure>
+<div class="stage" role="img" aria-label="An overhead illustration of Anish swimming freestyle from the rocky shore of Alcatraz, across San Francisco Bay and through the piers into Aquatic Park Cove. He runs along Municipal Pier to catch a ferry back to Alcatraz for the next swim.">
+<div class="world"><canvas id="water" width="480" height="368" aria-hidden="true"></canvas><canvas id="landscape" width="480" height="368" aria-hidden="true"></canvas><canvas id="motion" width="480" height="368" aria-hidden="true"></canvas></div>
+</div>
+</figure>
 <nav class="links" aria-label="Personal links">
   <a href="https://www.linkedin.com/in/anishgkrishnan">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45H16.9v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.25 2.37 4.25 5.45v6.29zM5.36 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.14 20.45H3.58V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -97,11 +107,6 @@ html.embed .profile,html.embed .links{display:none}
     Resume
   </a>
 </nav>
-<figure>
-<div class="stage" role="img" aria-label="An overhead illustration of Anish swimming freestyle from the rocky shore of Alcatraz, across San Francisco Bay and through the piers into Aquatic Park Cove. He runs along Municipal Pier to catch a ferry back to Alcatraz for the next swim.">
-<div class="world"><canvas id="water" width="480" height="368" aria-hidden="true"></canvas><canvas id="landscape" width="480" height="368" aria-hidden="true"></canvas><canvas id="motion" width="480" height="368" aria-hidden="true"></canvas></div>
-</div>
-</figure>
 </main>
 <script>
 'use strict';
@@ -429,9 +434,16 @@ function shimmer(seconds){
   if(glint>.88)rect(scene,g.x,g.y,glint>.993?2:1,1,glint>.976?'#d4d8c8':'#b0c3bf');
  }
 }
+// Two small groups circle over different parts of the bay.
+const gullPaths=[
+ [1260,-344,108,38,.10,.0], [1315,-324,119,44,.10,.33],
+ [585,67,95,38,.082,2.1], [627,110,102,41,.085,2.3], [557,145,86,32,.078,2.5]
+];
 function gulls(seconds){
- for(let i=0;i<2;i++){
-  const phase=seconds*.10+i*.33,x=Math.round((offsetX+710+Math.sin(phase)*70+i*20)/cell),y=Math.round((offsetY+126+Math.cos(phase)*22+i*6)/cell);
+ for(const [i,[cx,cy,rx,ry,speed,start]] of gullPaths.entries()){
+  const phase=seconds*speed+start;
+  const [px,py]=project(cx+Math.sin(phase)*rx,cy+Math.cos(phase)*ry);
+  const x=Math.round(px/cell),y=Math.round(py/cell);
   const lift=Math.sin(seconds*2.1+i)>0?1:0;
   for(const [dx,dy] of [[-2,-lift],[-1,0],[0,1],[1,0],[2,-lift]]){
    rect(scene,x+dx+5,y+dy+6,1,1,'#7b8e99');rect(scene,x+dx,y+dy,1,1,'#dfdeca');
@@ -610,13 +622,12 @@ function resizeWorld(){
  const introSpace=document.documentElement.classList.contains('embed')?0:Math.min(120,Math.max(0,(nextW-900)*.25));
  let x=nextW/2-510+introSpace,y=nextH/2-300;
  if(mobileLayout){
-  // Keep the island, the cove and the pier in the clear strip between the two text blocks.
-  const top=document.querySelector('.greeting').getBoundingClientRect().bottom;
-  const bottom=document.querySelector('.bio-copy').getBoundingClientRect().top;
-  const gap=bottom-top;
-  scale=Math.min(.42,gap/1370,(w-24)/870);
+  // Place the route inside the figure, between the bio and the link bar.
+  const crossingHeight=stage.parentElement.clientHeight;
+  scale=Math.min(.42,(crossingHeight-16)/1370,(w-24)/870);
   x=nextW/2-view.left-850*scale;
-  y=(nextH-h)/2+(top+bottom)/2-stage.getBoundingClientRect().top-view.top-35*scale;
+  const figureTop=stage.parentElement.getBoundingClientRect().top-stage.getBoundingClientRect().top;
+  y=nextH/2+figureTop+(crossingHeight-h)/2-view.top-35*scale;
  }
  x=Math.round(x/cell)*cell;y=Math.round(y/cell)*cell;
  if(nextW===width&&nextH===height&&scale===view.scale&&x===offsetX&&y===offsetY){paint();return}
@@ -631,6 +642,7 @@ function resizeWorld(){
 }
 let resizeFrame=0;
 const layoutObserver=new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(resizeWorld)});
-layoutObserver.observe(stage);layoutObserver.observe(document.querySelector('.greeting'));layoutObserver.observe(document.querySelector('.bio-copy'));
+layoutObserver.observe(stage);
+layoutObserver.observe(stage.parentElement);
 resizeWorld();schedule();
 </script></body></html>
