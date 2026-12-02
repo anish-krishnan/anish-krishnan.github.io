@@ -28,36 +28,48 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rend
 h1 {font-size:clamp(2.7rem,4.8vw,3.65rem);font-weight:500;line-height:1.1;margin:0 0 .28em}
 .intro {margin:0}
 .bio-copy p {margin:1.1rem 0}
-.bio-copy a,.bio-toggle {color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.bio-copy a {color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .bio-copy > a {display:inline-block;padding:.25rem 0}
-.bio-toggle {display:none}
 .links {position:absolute;z-index:2;bottom:max(1.25rem,env(safe-area-inset-bottom));color:#263b3e;background:#f7f4ebf5;border:1px solid #29434a36;box-shadow:0 2px 8px #192f3924}
 .links {left:max(clamp(1.5rem,6vw,7rem),env(safe-area-inset-left));display:flex;align-items:center;padding:0 .45rem;border-radius:3rem}
 .links svg {width:1em;height:1em;flex:none;fill:currentColor}
 .links a {display:inline-flex;align-items:center;gap:.4em;padding:.8rem .78rem;color:inherit;font:600 .89rem/1.2 "Helvetica Neue",Arial,sans-serif;text-decoration:none;border-radius:3rem}
 .links a:hover {background:#dde3d9}
-.links a:focus-visible,.bio a:focus-visible,.bio-toggle:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
-@media(max-width:760px){
-  .profile {align-items:flex-start;padding:max(1.4rem,env(safe-area-inset-top)) max(1.3rem,env(safe-area-inset-right)) 5.4rem max(1.3rem,env(safe-area-inset-left));background:linear-gradient(to bottom,#162d3bed,rgba(23,46,59,.84) 7rem,transparent 15rem)}
-  .bio {width:min(100%,30rem);max-height:100%;font-size:1rem}
-  h1 {font-size:clamp(2.7rem,9vw,3.5rem);margin-bottom:.15em}
-  .intro {max-width:23rem}
-  .bio-toggle {display:inline-block;border:0;background:none;padding:.5rem .2rem .5rem 0;color:inherit;font-family:inherit;font-size:.91rem;font-weight:600;line-height:1.4;cursor:pointer}
-  .bio-toggle[aria-expanded="false"] + .bio-copy {display:none}
-  .profile:has(.bio-toggle[aria-expanded="true"]) {background:linear-gradient(to bottom,#162d3bef 0%,#172f3beb 55%,#172f3b90 80%,transparent)}
-  .links {left:max(.75rem,env(safe-area-inset-left));bottom:max(.75rem,env(safe-area-inset-bottom));padding:0 .2rem;max-width:calc(100% - max(.75rem,env(safe-area-inset-left)) - max(.75rem,env(safe-area-inset-right)));flex-wrap:wrap;justify-content:center;border-radius:1.4rem}
-  .links a {gap:.3em;padding:.84rem clamp(.25rem,1.45vw,.65rem)}
+.links a:focus-visible,.bio a:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+@media (max-width:760px), (max-width:950px) and (max-height:500px){
+  html:not(.embed),html:not(.embed) body {height:auto;overflow:visible}
+  html:not(.embed) main {
+    --mobile-layout:1;
+    --gutter:max(1.25rem,env(safe-area-inset-left),env(safe-area-inset-right));
+    height:auto;min-height:100svh;overflow:clip;display:flex;flex-direction:column;
+    padding:max(1.25rem,env(safe-area-inset-top)) var(--gutter) max(1rem,env(safe-area-inset-bottom));
+  }
+  main > figure {position:absolute;inset:0}
+  .profile {position:relative;inset:auto;flex:1;display:flex;align-items:stretch;background:none;padding:0;margin-bottom:1rem}
+  .bio {width:100%;max-height:none;overflow:visible;font-size:1rem;line-height:1.4;
+    display:grid;grid-template-rows:auto minmax(clamp(14.5rem,36svh,23rem),1fr) auto}
+  .greeting,.bio-copy {position:relative;isolation:isolate;width:100%;max-width:34rem;margin-inline:auto}
+  .greeting::before,.bio-copy::before {content:"";position:absolute;z-index:-1;pointer-events:none;left:-100vw;right:-100vw}
+  .greeting::before {top:-100vh;bottom:-1.3rem;background:linear-gradient(to top,transparent,#203740ed 2.4rem,#203740 100%)}
+  .bio-copy::before {top:-1.8rem;bottom:-100vh;background:linear-gradient(to bottom,transparent,#1c343deb 2rem,#182f3af5 100%)}
+  .bio h1 {font-size:clamp(2.25rem,8.5vw,3.1rem);margin-bottom:.15em}
+  .bio-copy {grid-row:3}
+  .bio-copy p {margin:0 0 .65rem}
+  .links {position:relative;inset:auto;align-self:flex-start;margin-inline:-.45rem;
+    max-width:calc(100% + .9rem);flex-wrap:wrap;padding:0 .15rem;border-radius:1.4rem}
+  .links a {gap:.3em;padding:.84rem clamp(.25rem,1.35vw,.65rem)}
 }
-@media(max-height:500px) and (min-width:761px) {.profile{padding-top:1rem;padding-bottom:4.5rem}.bio-copy p{margin:.5rem 0}h1{font-size:2.7rem}}
+@media(max-height:500px) and (min-width:951px) {.profile{padding-top:1rem;padding-bottom:4.5rem}.bio-copy p{margin:.5rem 0}h1{font-size:2.7rem}}
 html.embed .profile,html.embed .links{display:none}
 </style>
 </head>
 <body><main>
 <header class="profile">
   <div class="bio">
-    <h1>Hi, I’m Anish!</h1>
-    <p class="intro">I’m a research engineer based in San Francisco, CA.</p>
-    <button class="bio-toggle" type="button" aria-expanded="false" aria-controls="bio-copy">More about me</button>
+    <div class="greeting">
+      <h1>Hi, I’m Anish!</h1>
+      <p class="intro">I’m a research engineer based in San Francisco, CA.</p>
+    </div>
     <div class="bio-copy" id="bio-copy">
       <p>I build robust, performant trading systems and modeling infrastructure at <a href="https://www.janestreet.com/">Jane Street</a>.</p>
       <p>Previously, I worked at <a href="https://www.citadelsecurities.com/">Citadel Securities</a> and <a href="https://about.meta.com/">Meta</a>.</p>
@@ -94,12 +106,6 @@ html.embed .profile,html.embed .links{display:none}
 <script>
 'use strict';
 if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
-const bioToggle=document.querySelector('.bio-toggle');
-bioToggle.addEventListener('click',()=>{
-  const expanded=bioToggle.getAttribute('aria-expanded')!=='true';
-  bioToggle.setAttribute('aria-expanded',String(expanded));
-  bioToggle.textContent=expanded?'Less about me':'More about me';
-});
 const tau=2*Math.PI,cell=2;
 const stage=document.querySelector('.stage'), world=document.querySelector('.world');
 const terrain=document.createElement('canvas');
@@ -107,6 +113,7 @@ const base=terrain.getContext('2d',{willReadFrequently:true});
 const water=document.getElementById('water').getContext('2d',{alpha:false});
 const land=document.getElementById('landscape').getContext('2d');
 const scene=document.getElementById('motion').getContext('2d');
+let mobileLayout=false;
 let width=0,height=0,cols=0,rows=0,offsetX=0,offsetY=0,viewportHeight=0;
 const view={scale:.42,left:125,top:277};
 function project(x,y){return [x*view.scale+view.left+offsetX,y*view.scale+view.top+offsetY]}
@@ -520,7 +527,7 @@ function ferryState(t){
 // Draw the ferry at native pixel resolution, with an open teak stern deck,
 // a double row of cabin windows and a vermilion stripe at the waterline.
 function ferry(boat,time){
- const c=scene;c.save();c.globalAlpha=boat.alpha;c.translate(Math.round(boat.x/cell),Math.round(boat.y/cell));c.rotate(boat.angle);
+ const c=scene;c.save();c.globalAlpha=boat.alpha;c.translate(Math.round(boat.x/cell),Math.round(boat.y/cell));c.rotate(boat.angle);c.scale(view.scale/.42,view.scale/.42);
  const wakeLength=boat.speed*34;
  if(wakeLength>1){
   for(let side of [-1,1])for(let i=0;i<42;i++){
@@ -539,7 +546,10 @@ function ferry(boat,time){
  line(c,[[-13,3.2],[4,3.8],[10,3]],'#b57461',1);
  c.restore();
 }
-function aftDeck(boat){return [boat.x-9*cell*Math.cos(boat.angle),boat.y-9*cell*Math.sin(boat.angle)]}
+function aftDeck(boat){
+ const stern=9*cell*view.scale/.42;
+ return [boat.x-stern*Math.cos(boat.angle),boat.y-stern*Math.sin(boat.angle)];
+}
 function transfer(from,to,t){
  const u=ease(t);
  return [from[0]+(to[0]-from[0])*u,from[1]+(to[1]-from[1])*u-4*Math.sin(Math.PI*u)];
@@ -570,7 +580,7 @@ function paint(){
  else if(t<landed)rider=transfer(aftDeck(boat),point(0),(t-arrival)/jumpTime);
  else rider=point(0);
  const y=rider[1]-height/2,margin=Math.max(0,viewportHeight/2-75);
- world.style.setProperty('--follow',Math.round(Math.max(-margin,Math.min(margin,y))-y)+'px');
+ world.style.setProperty('--follow',(mobileLayout?0:Math.round(Math.max(-margin,Math.min(margin,y))-y))+'px');
  scene.clearRect(0,0,cols,rows);shimmer(elapsed);gulls(elapsed);
  if(boat)ferry(boat,elapsed);
  if(t<swimTime)swimmer(t/swimTime,elapsed);
@@ -595,10 +605,23 @@ function resizeWorld(){
  const w=stage.clientWidth,h=stage.clientHeight;
  viewportHeight=h;
  const nextW=Math.ceil((w+64)/256)*256,nextH=Math.max(768,Math.ceil((h+64)/192)*192);
- if(nextW===width&&nextH===height){paint();return}
+ mobileLayout=getComputedStyle(stage).getPropertyValue('--mobile-layout').trim()==='1';
+ let scale=.42;
+ const introSpace=document.documentElement.classList.contains('embed')?0:Math.min(120,Math.max(0,(nextW-900)*.25));
+ let x=nextW/2-510+introSpace,y=nextH/2-300;
+ if(mobileLayout){
+  // Keep the island, the cove and the pier in the clear strip between the two text blocks.
+  const top=document.querySelector('.greeting').getBoundingClientRect().bottom;
+  const bottom=document.querySelector('.bio-copy').getBoundingClientRect().top;
+  const gap=bottom-top;
+  scale=Math.min(.42,gap/1370,(w-24)/870);
+  x=nextW/2-view.left-850*scale;
+  y=(nextH-h)/2+(top+bottom)/2-stage.getBoundingClientRect().top-view.top-35*scale;
+ }
+ x=Math.round(x/cell)*cell;y=Math.round(y/cell)*cell;
+ if(nextW===width&&nextH===height&&scale===view.scale&&x===offsetX&&y===offsetY){paint();return}
  width=nextW;height=nextH;cols=width/cell;rows=height/cell;
- const introSpace=document.documentElement.classList.contains('embed')?0:Math.min(120,Math.max(0,(width-900)*.25));
- offsetX=width/2-510+introSpace;offsetY=height/2-300;
+ view.scale=scale;offsetX=x;offsetY=y;
  world.style.width=width+'px';world.style.height=height+'px';
  terrain.width=width;terrain.height=height;
  for(const layer of [water,land,scene]){layer.canvas.width=cols;layer.canvas.height=rows}
@@ -607,6 +630,7 @@ function resizeWorld(){
  paint();
 }
 let resizeFrame=0;
-new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(resizeWorld)}).observe(stage);
+const layoutObserver=new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(resizeWorld)});
+layoutObserver.observe(stage);layoutObserver.observe(document.querySelector('.greeting'));layoutObserver.observe(document.querySelector('.bio-copy'));
 resizeWorld();schedule();
 </script></body></html>
