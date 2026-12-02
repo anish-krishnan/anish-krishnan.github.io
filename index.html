@@ -1,606 +1,612 @@
 <!doctype html>
-
 <html lang="en">
-
 <head>
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-118357983-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'UA-118357983-1');
-  </script>
-  <meta charset="utf-8">
-
-  <title>Anish Krishnan</title>
-  <meta name="description" content="Anish's Personal Website">
-  <meta name="author" content="Anish Krishnan">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link href="https://fonts.googleapis.com/css?family=Nanum+Gothic:400,700,800|Roboto" rel="stylesheet">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-
-  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-    crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
-    crossorigin="anonymous"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-    crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="css/styles.css?v=1.0">
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#788f99">
+<meta name="description" content="Anish Krishnan is a research engineer in San Francisco who builds trading systems at Jane Street and enjoys open-water swimming.">
+<title>Anish Krishnan</title>
+<style>
+:root{color-scheme:light;--ink:#253832;--soft:#606b61;--line:#cdcfc3;--paper:#f6f4ed}
+*{box-sizing:border-box}
+html,body,main,figure,.stage{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#788f99;color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif}
+main{position:relative;isolation:isolate}
+.stage{position:absolute;inset:0;isolation:isolate}
+.world{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + var(--follow,0px)))}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+/* The introduction shares the water with the illustration. The center stays clear for the crossing. */
+.profile {
+  position:absolute; z-index:1; inset:0; pointer-events:none;
+  display:flex; align-items:center;
+  padding: max(2rem,env(safe-area-inset-top)) 0 5.5rem max(clamp(1.5rem,6vw,7rem),env(safe-area-inset-left));
+  background:linear-gradient(90deg,rgba(18,38,49,.93),rgba(24,46,56,.82) 21rem,rgba(29,50,62,.35) 34rem,transparent 47rem);
+  color:#fffaf0;
+}
+.bio {pointer-events:auto; width:min(24rem,40vw); max-height:100%; overflow:auto; scrollbar-width:thin}
+.bio {font-family:Georgia,serif;font-size:1.03rem;line-height:1.55;text-wrap:pretty}
+h1 {font-size:clamp(2.7rem,4.8vw,3.65rem);font-weight:500;line-height:1.1;margin:0 0 .28em}
+.intro {margin:0}
+.bio-copy p {margin:1.1rem 0}
+.bio-copy a,.bio-toggle {color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.bio-copy > a {display:inline-block;padding:.25rem 0}
+.bio-toggle {display:none}
+.links {position:absolute;z-index:2;bottom:max(1.25rem,env(safe-area-inset-bottom));color:#263b3e;background:#f7f4ebf5;border:1px solid #29434a36;box-shadow:0 2px 8px #192f3924}
+.links {left:max(clamp(1.5rem,6vw,7rem),env(safe-area-inset-left));display:flex;align-items:center;padding:0 .45rem;border-radius:3rem}
+.links svg {width:1em;height:1em;flex:none;fill:currentColor}
+.links a {display:inline-flex;align-items:center;gap:.4em;padding:.8rem .78rem;color:inherit;font:600 .89rem/1.2 "Helvetica Neue",Arial,sans-serif;text-decoration:none;border-radius:3rem}
+.links a:hover {background:#dde3d9}
+.links a:focus-visible,.bio a:focus-visible,.bio-toggle:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+@media(max-width:760px){
+  .profile {align-items:flex-start;padding:max(1.4rem,env(safe-area-inset-top)) max(1.3rem,env(safe-area-inset-right)) 5.4rem max(1.3rem,env(safe-area-inset-left));background:linear-gradient(to bottom,#162d3bed,rgba(23,46,59,.84) 7rem,transparent 15rem)}
+  .bio {width:min(100%,30rem);max-height:100%;font-size:1rem}
+  h1 {font-size:clamp(2.7rem,9vw,3.5rem);margin-bottom:.15em}
+  .intro {max-width:23rem}
+  .bio-toggle {display:inline-block;border:0;background:none;padding:.5rem .2rem .5rem 0;color:inherit;font-family:inherit;font-size:.91rem;font-weight:600;line-height:1.4;cursor:pointer}
+  .bio-toggle[aria-expanded="false"] + .bio-copy {display:none}
+  .profile:has(.bio-toggle[aria-expanded="true"]) {background:linear-gradient(to bottom,#162d3bef 0%,#172f3beb 55%,#172f3b90 80%,transparent)}
+  .links {left:max(.75rem,env(safe-area-inset-left));bottom:max(.75rem,env(safe-area-inset-bottom));padding:0 .2rem;max-width:calc(100% - max(.75rem,env(safe-area-inset-left)) - max(.75rem,env(safe-area-inset-right)));flex-wrap:wrap;justify-content:center;border-radius:1.4rem}
+  .links a {gap:.3em;padding:.84rem clamp(.25rem,1.45vw,.65rem)}
+}
+@media(max-height:500px) and (min-width:761px) {.profile{padding-top:1rem;padding-bottom:4.5rem}.bio-copy p{margin:.5rem 0}h1{font-size:2.7rem}}
+html.embed .profile,html.embed .links{display:none}
+</style>
 </head>
-
-<body>
-  <script src="js/scripts.js"></script>
-
-
-  <table style="width:80%;" class="hide-mobile">
-    <tr>
-      <th style="width:80%"></th>
-      <th style="width:20%"></th>
-    </tr>
-
-    <tr>
-      <td>
-        <h1>Anish Krishnan</h1>
-        <h4>Carnegie Mellon University</h4>
-        <h5>Computer Science and Information Systems</h5>
-        <h5><a href="mailto:agkrishn@alumni.cmu.edu" class="email">agkrishn@alumni.cmu.edu</a></h5>
-        <br />
-
-      </td>
-      <td>
-        <img src="images/anish.jpg" class="rounded float-right img-fluid" width="200" style="padding-top: 20px;">
-      </td>
-    </tr>
-  </table>
-
-  <table style="width:100%;" class="show-mobile">
-    <tr>
-      <th style="width:65%"></th>
-      <th style="width:45%"></th>
-    </tr>
-
-    <tr>
-      <td>
-        <h1>Anish Krishnan</h1>
-        <h4>Carnegie Mellon University</h4>
-      </td>
-      <td>
-        <img src="images/anish.jpg" class="rounded float-right img-fluid" width="200" style="padding-top: 20px;">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <h5>Computer Science and Information Systems</h5>
-        <h5><a href="mailto:agkrishn@alumni.cmu.edu" class="email">agkrishn@alumni.cmu.edu</a></h5>
-        <br />
-      </td>
-      <td>
-      </td>
-    </tr>
-  </table>
-
-
-  <a class="btn btn-outline-info" href="index.html" role="button">Home</a>
-  <a class="btn btn-info" href="projects.html" role="button">Projects</a>
-  <a class="btn btn-info" href="files/resume.pdf" role="button">Resume</a>
-  <a class="btn btn-info" href="https://github.com/anish-krishnan" role="button">Github</a>
-  <br /><br />
-  <h3>Interests</h3>
-  <ul>
-    <li>Algorithms</li>
-    <li>Distributed Systems</li>
-    <li>Parallel Programming</li>
-  </ul>
-  <h3>Experience</h3>
-  <br />
-
-
-
-
-
-  <table style="width:80%;" class="hide-mobile">
-    <tr>
-      <th style="width:150px"></th>
-      <th style="width:600px"></th>
-      <th style="width:150px"></th>
-    </tr>
-
-    <tr>
-      <td>
-        <a href="http://citadelsecurities.com">
-          <img src="images/citsec2.jpeg" class="rounded float-left img-fluid" alt="..." width="100">
-        </a>
-      </td>
-      <td><b>Software Engineer</b></td>
-      <td>08/21 - Present</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td></td>
-      <td>
-        Crypto and Digital Assets
-      </td>
-      <td></td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/facebook.gif" class="rounded float-left img-fluid" alt="..." width="100">
-      </td>
-      <td><b>Software Engineer Intern</b></td>
-      <td>08/20 - 12/20</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td></td>
-      <td>
-
-        Designed and Developed priority-based fair-share scheduling algorithms for distributed systems at Facebook.
-        <br><br>
-        Enabled support for scenarios around ensuring that background, non-critical traffic doesn’t
-        compete with production critical workloads.
-        <br><br>
-        Improved a generic resource isolation library/service for multi-tenant systems at Facebook.
-        <br><br>
-        Skills: Fair-share Scheduling, Multi-tenacy, Concurrency, C++
-
-      </td>
-      <td></td>
-    </tr>
-
-
-    <tr>
-      <td>
-        <img src="images/citadel.png" class="float-left img-fluid" alt="..." width="100">
-      </td>
-      <td><b>Software Engineer Intern in Equities Quantitative Research</b></td>
-      <td>05/20 - 08/20</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td></td>
-      <td>
-        Conceptualized and Designed a Distributed System to pipeline large datasets to research teams.
-        Developed prediction algorithms for financial instruments.
-        Worked in Equities Quantitative Research.
-        <br><br>
-        Skills: Distributed Systems, Algorithms, ETL framework (Extract/Transform/Load)
-      </td>
-      <td></td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/cmu3.jpg" class="rounded float-left img-fluid" alt="..." width="90">
-      </td>
-      <td><b>Head Teaching Assistant for Parallel and Sequential Algorithms [15-210]</b></td>
-      <td>08/19 - 05/20</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td></td>
-      <td>
-        Managing course staff of 20 teaching assistants, working directly with professors in order to ensure students
-        learn as much as possible from the course. Designing course policies and conducting hiring interviews. <br><br>
-        Teaching 30-student weekly recitations and holding office hours and review sessions. Programs are written in
-        SML, a functional programming language. <br><br>
-        Topics: Divide-and-conquer, Graph contraction, Greedy algorithms, Hashing, Sparse matrices, Balanced Trees, and
-        Dynamic programming <br><br>
-        For more info, see <a style="color: #24a1b6;"
-          href="https://www.cs.cmu.edu/~15210/">https://www.cs.cmu.edu/~15210/</a>
-      </td>
-      <td></td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/facebook.gif" class="rounded float-left img-fluid" alt="..." width="100">
-      </td>
-      <td><b>Core Systems Intern at Oculus</b></td>
-      <td>05/19 - 08/19</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td></td>
-      <td>
-        Worked on the VR OS team at Oculus. Created an Autonomous Testing Framework for standalone Oculus devices. My
-        framework reduced QA Engineering time from hours to minutes.
-        <br><br>
-        Skills: Inter-process Communication, Concurrency, Low-level C++
-
-      </td>
-      <td></td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/cmu3.jpg" class="rounded float-left img-fluid" alt="..." width="90">
-      </td>
-      <td><b>Teaching Assistant for Intro to Computer Science [15-110]</b></td>
-      <td>08/18 - 12/18</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td></td>
-      <td>
-        <p style="width: 90%">
-          Taught algorithmic thinking and programming. Led 30-student recitations and review sessions.<br><br>
-          Topics: Python, Algorithms, Efficiency, Data structures, Testing, Debugging, Recursion
-        </p>
-      </td>
-      <td></td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/yahoo-large.png" class="rounded float-left img-fluid" alt="..." width="100">
-      </td>
-      <td><b>Software Engineer Intern on Yahoo Mail</b></td>
-      <td>05/18 - 08/18</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td></td>
-      <td>
-        <p style="width: 90%">
-          Designed and Developed an Augmented Reality based Advertising Platform for Android Mail Client using Google
-          ARCore, Sceneform. Built using Java/Kotlin.
-        </p>
-      </td>
-      <td></td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/ibm.png" class="rounded float-left img-fluid" alt="..." width="80">
-      </td>
-      <td><b>Almaden Research Center</b></td>
-      <td>05/18 - 08/18</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td></td>
-      <td>
-        <p style="width: 90%">
-          Youngest attendee invited to join the 200 leaders in Silicon Valley at the 30th Anniversary.
-        </p>
-      </td>
-      <td></td>
-    </tr>
-  </table>
-
-  <!-- MOBILE VERSION OF EXPERIENCE -->
-  <table style="width:100%;" class="show-mobile">
-    <tr>
-      <th style="width:100%"></th>
-    </tr>
-
-    <tr>
-      <td>
-        <a href="http://citadelsecurities.com">
-          <img src="images/citsec2.jpeg" class="rounded float-left img-fluid" alt="..." width="100">
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td><b>Software Engineer</b></td>
-    </tr>
-    <tr>
-      <td>08/21 - Present</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td>
-        Crypto and Digital Assets
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/facebook.gif" class="rounded float-left img-fluid" alt="..." width="100">
-      </td>
-    </tr>
-    <tr>
-      <td><b>Software Engineer Intern</b></td>
-    </tr>
-    <tr>
-      <td>08/20 - 12/20</td>
-    </tr>
-    <tr class="spaceUnder">
-      <td>
-        Designed and Developed priority-based fair-share scheduling algorithms for distributed systems at Facebook.
-        <br><br>
-        Enabled support for scenarios around ensuring that background, non-critical traffic doesn’t
-        compete with production critical workloads.
-        <br><br>
-        Improved a generic resource isolation library/service for multi-tenant systems at Facebook.
-        <br><br>
-        Skills: Fair-share Scheduling, Multi-tenacy, Concurrency, C++
-      </td>
-    </tr>
-
-
-    <tr>
-      <td>
-        <img src="images/citadel.png" class="rounded float-left img-fluid" alt="..." width="100">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <b>Software Engineer Intern in Equities Quantitative Research</b>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        05/20 - 08/20
-      </td>
-    </tr>
-    <tr class="spaceUnder">
-      <td>
-        Conceptualized and Designed a Distributed System to pipeline large datasets to research teams.
-        Developed prediction algorithms for financial instruments.
-        Worked in Equities Quantitative Research.
-        <br><br>
-        Skills: Distributed Systems, Algorithms, ETL framework (Extract/Transform/Load)
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/cmu3.jpg" class="rounded float-left img-fluid" alt="..." width="100">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <b>Head Teaching Assistant for Parallel and Sequential Algorithms [15-210]</b>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        08/19 - 05/20
-      </td>
-    </tr>
-    <tr class="spaceUnder">
-      <td>
-        Managing course staff of 20 teaching assistants, working directly with professors in order to ensure students
-        learn as much as possible from the course. Designing course policies and conducting hiring interviews. <br><br>
-        Teaching 30-student weekly recitations and holding office hours and review sessions. Programs are written in
-        SML, a functional programming language. <br><br>
-        Topics: Divide-and-conquer, Graph contraction, Greedy algorithms, Hashing, Sparse matrices, Balanced Trees, and
-        Dynamic programming <br><br>
-        For more info, see <a style="color: #24a1b6;"
-          href="https://www.cs.cmu.edu/~15210/">https://www.cs.cmu.edu/~15210/</a>
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/facebook.gif" class="rounded float-left img-fluid" alt="..." width="100">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <b>Core Systems Intern at Oculus</b>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        05/19 - 08/19
-      </td>
-    </tr>
-    <tr class="spaceUnder">
-      <td>
-        Worked on the VR OS team at Oculus. Created an Autonomous Testing Framework for standalone Oculus devices. My
-        framework reduced QA Engineering time from hours to minutes.
-        <br><br>
-        Skills: Inter-process Communication, Concurrency, Low-level C++
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/cmu3.jpg" class="rounded float-left img-fluid" alt="..." width="90">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <b>Teaching Assistant for School of Computer Science</b>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        08/18 - 12/18
-      </td>
-    </tr>
-    </tr>
-    <tr class="spaceUnder">
-      <td>
-        <p style="width: 90%">
-          Taught algorithmic thinking and programming. Led 30-student recitations and review sessions.<br><br>
-          Topics: Python, Algorithms, Efficiency, Data structures, Testing, Debugging, Recursion
-        </p>
-      </td>
-    </tr>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/yahoo-large.png" class="rounded float-left img-fluid" alt="..." width="100">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <b>Software Engineer Intern on Yahoo Mail</b>
-      </td>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        05/18 - 08/18
-      </td>
-    </tr>
-    <tr class="spaceUnder">
-      <td>
-        <p style="width: 90%">
-          Designed and Developed an Augmented Reality based Advertising Platform for Android Mail Client using Google
-          ARCore, Sceneform. Built using Java/Kotlin.
-        </p>
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        <img src="images/ibm.png" class="rounded float-left img-fluid" alt="..." width="80">
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <b>Almaden Research Center</b>
-    </tr>
-    </td>
-    <tr>
-      <td>
-        05/18 - 08/18
-    </tr>
-    </td>
-    <tr class="spaceUnder">
-      <td>
-        <p style="width: 90%">
-          Youngest attendee invited to join the 200 leaders in Silicon Valley at the 30th Anniversary.
-        </p>
-      </td>
-    </tr>
-  </table>
-
-  <h3>Coursework</h3>
-
-  <div class="container float-left" style="width:80%;">
-    <div class="row">
-      <div class="col-sm">
-        <h5>Algorithms</h5>
-      </div>
-      <div class="col-sm">
-        <h5>Systems</h5>
-      </div>
-      <div class="col-sm">
-        <h5>Sofware Engineering</h5>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Design and Analysis of Algorithms
-      </div>
-      <div class="col-sm">
-        Distributed Systems
-      </div>
-      <div class="col-sm">
-        Software Development Consulting
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Parallel & Sequential Algorithms
-      </div>
-      <div class="col-sm">
-        Computer Systems (x86)
-      </div>
-      <div class="col-sm">
-        Application Development
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Artificial Intelligence
-      </div>
-      <div class="col-sm">
-        Signal Processing
-      </div>
-      <div class="col-sm">
-        Database Design and Development
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Great Theoretical Ideas in Computer Science
-      </div>
-      <div class="col-sm">
-      </div>
-      <div class="col-sm">
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Functional Programming
-      </div>
-      <div class="col-sm">
-      </div>
-      <div class="col-sm">
-      </div>
+<body><main>
+<header class="profile">
+  <div class="bio">
+    <h1>Hi, I’m Anish!</h1>
+    <p class="intro">I’m a research engineer based in San Francisco, CA.</p>
+    <button class="bio-toggle" type="button" aria-expanded="false" aria-controls="bio-copy">More about me</button>
+    <div class="bio-copy" id="bio-copy">
+      <p>I build robust, performant trading systems and modeling infrastructure at <a href="https://www.janestreet.com/">Jane Street</a>.</p>
+      <p>Previously, I worked at <a href="https://www.citadelsecurities.com/">Citadel Securities</a> and <a href="https://about.meta.com/">Meta</a>.</p>
+      <p>I studied computer science and information systems at <a href="https://www.cmu.edu/">Carnegie Mellon University</a>.</p>
+      <p>Outside of work, I love open water swimming!</p>
+      <a href="files/resume.pdf">Resume</a>
     </div>
   </div>
-
-  <!-- <div class="container float-left" style="width:80%;">
-    <div class="row">
-      <div class="col-sm">
-        <h5>Algorithms</h5>
-      </div>
-      <div class="col-sm">
-        <h5>Systems</h5>
-      </div>
-      <div class="col-sm">
-        <h5>Sofware Engineering</h5>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Parallel & Sequential Algorithms
-      </div>
-      <div class="col-sm">
-        Computer Systems (x86)
-      </div>
-      <div class="col-sm">
-        Application Development
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Artificial Intelligence
-      </div>
-      <div class="col-sm">
-        Signal Processing
-      </div>
-      <div class="col-sm">
-        Database Design and Development
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Great Theoretical Ideas in Computer Science
-      </div>
-      <div class="col-sm">
-      </div>
-      <div class="col-sm">
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm">
-        Functional Programming
-      </div>
-      <div class="col-sm">
-      </div>
-      <div class="col-sm">
-      </div>
-    </div>
-  </div> -->
-
-</body>
-
-</html>
+</header>
+<nav class="links" aria-label="Personal links">
+  <a href="https://www.linkedin.com/in/anishgkrishnan">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45H16.9v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.25 2.37 4.25 5.45v6.29zM5.36 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.14 20.45H3.58V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+    LinkedIn
+  </a>
+  <a href="https://github.com/anish-krishnan">
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    GitHub
+  </a>
+  <a href="https://x.com/anishtech1" aria-label="X, @anishtech1">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.9 2.15h3.68l-8.04 9.19L24 21.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 2.15h7.6l5.24 6.93 6.06-6.93zM17.61 20h2.04L6.49 3.9H4.3L17.61 20z"/></svg>
+    X
+  </a>
+  <a href="files/resume.pdf">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h9L20 8v13.5H5zM14 2.5V8h6"/><path d="M8 18c1.9-1.6 4.1-6.1 3.7-8.1-.5 2.9 2.9 6.1 5 6-1.8-1.4-6.4-.3-8.7 2.1z"/></g></svg>
+    Resume
+  </a>
+</nav>
+<figure>
+<div class="stage" role="img" aria-label="An overhead illustration of Anish swimming freestyle from the rocky shore of Alcatraz, across San Francisco Bay and through the piers into Aquatic Park Cove. He runs along Municipal Pier to catch a ferry back to Alcatraz for the next swim.">
+<div class="world"><canvas id="water" width="480" height="368" aria-hidden="true"></canvas><canvas id="landscape" width="480" height="368" aria-hidden="true"></canvas><canvas id="motion" width="480" height="368" aria-hidden="true"></canvas></div>
+</div>
+</figure>
+</main>
+<script>
+'use strict';
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
+const bioToggle=document.querySelector('.bio-toggle');
+bioToggle.addEventListener('click',()=>{
+  const expanded=bioToggle.getAttribute('aria-expanded')!=='true';
+  bioToggle.setAttribute('aria-expanded',String(expanded));
+  bioToggle.textContent=expanded?'Less about me':'More about me';
+});
+const tau=2*Math.PI,cell=2;
+const stage=document.querySelector('.stage'), world=document.querySelector('.world');
+const terrain=document.createElement('canvas');
+const base=terrain.getContext('2d',{willReadFrequently:true});
+const water=document.getElementById('water').getContext('2d',{alpha:false});
+const land=document.getElementById('landscape').getContext('2d');
+const scene=document.getElementById('motion').getContext('2d');
+let width=0,height=0,cols=0,rows=0,offsetX=0,offsetY=0,viewportHeight=0;
+const view={scale:.42,left:125,top:277};
+function project(x,y){return [x*view.scale+view.left+offsetX,y*view.scale+view.top+offsetY]}
+function hash(x,y){
+ let n=Math.imul(x,0x1f1f1f1f)^Math.imul(y,0x6c8e9cf5);
+ n=Math.imul(n^(n>>>16),0x45d9f3b);
+ return (n^(n>>>16))>>>0;
+}
+let seed=82366;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const between=(a,b)=>a+(b-a)*rand();
+const choose=a=>a[Math.floor(rand()*a.length)];
+function path(c,pts,closed=false){c.beginPath();c.moveTo(...pts[0]);for(const pt of pts.slice(1))c.lineTo(...pt);if(closed)c.closePath()}
+function polygon(c,pts,color){path(c,pts,true);c.fillStyle=color;c.fill()}
+function line(c,pts,color,w=1){path(c,pts);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function dot(c,x,y,r,color,ry=r){c.fillStyle=color;c.beginPath();c.ellipse(x,y,r,ry,0,0,tau);c.fill()}
+function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+// A repeatable, warped field gives the water long tide bands under the fine surface ripples.
+const noiseTable=Float32Array.from({length:65536},rand);
+function noise(x,y){
+ const ix=Math.floor(x),iy=Math.floor(y),a=x-ix,b=y-iy;
+ const u=a*a*(3-2*a),v=b*b*(3-2*b);
+ const i=(ix+iy*347)&65535;
+ const top=noiseTable[i]*(1-u)+noiseTable[(i+1)&65535]*u;
+ const bot=noiseTable[(i+347)&65535]*(1-u)+noiseTable[(i+348)&65535]*u;
+ return top*(1-v)+bot*v;
+}
+// Each screen pixel picks one ink. The same ordered screen stays fixed while
+// the water underneath it changes, keeping the shading quiet between frames.
+const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function threshold(x,y){return (bayer[(x&3)+4*(y&3)]+.5)/16-.5}
+const seaInks=[
+ [79,91,122],[91,109,134],[105,127,146],[119,143,153],
+ [133,155,158],[148,167,166],[164,181,175],[187,199,185],[214,217,197]
+];
+function makeCaustic(){
+ // The difference between the two closest cell distances traces a branching
+ // network of refracted sunlight. Tile the lattice, then warp its coordinates.
+ const tiles=16,spacing=10,size=tiles*spacing;
+ const points=Array.from({length:tiles*tiles},()=>[between(.12,.88),between(.12,.88)]);
+ const caustic=new Float32Array(size*size);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=x/spacing,v=y/spacing,ix=Math.floor(u),iy=Math.floor(v);
+  let first=9,second=9;
+  for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+   const cx=ix+k,cy=iy+j,p=points[(cx&15)+(cy&15)*tiles];
+   const dx=cx+p[0]-u,dy=cy+p[1]-v,d=dx*dx+dy*dy;
+   if(d<first){second=first;first=d}else if(d<second)second=d;
+  }
+  caustic[y*size+x]=Math.max(0,1-(Math.sqrt(second)-Math.sqrt(first))*6.5);
+ }
+ return caustic;
+}
+const caustic=makeCaustic();
+const seaRGBA=Uint32Array.from(seaInks,([r,g,b])=>((255<<24)|(b<<16)|(g<<8)|r)>>>0);
+function waterFrames(){
+ const size=160;
+ const field=Array.from({length:12},()=>new Uint8Array(cols*rows));
+ const cos=field.map((_,i)=>Math.cos(i/field.length*tau)),sin=field.map((_,i)=>Math.sin(i/field.length*tau));
+ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+  const x=col-offsetX/cell,y=row-offsetY/cell;
+  const broad=noise(x/95,y/62),patch=noise(x/34+broad*1.7,y/29),detail=noise(x/9,y/8);
+  const edge=y-.52*x+1+15*(patch-.5)+5*(detail-.5);
+  const shadow=Math.min(1,Math.max(0,(32-Math.abs(edge))/5));
+  const cove=Math.max(0,1-Math.hypot((x-225)/104,(y-243)/61));
+  const grain=threshold(x,y)*.8+(hash(x,y)/4294967296-.5)*.58;
+  const tone=3.38+(broad-.5)*1.2+(patch-.5)*1.13+(detail-.5)*.28-shadow*1.8+cove*.65+grain;
+  const u=x*1.03+y*.16+11*noise(x/27,y/20)+3*noise(x/8,y/7);
+  const v=y*1.45-x*.23+12*noise(x/25+20,y/21)+2*detail;
+  const light=Math.max(.1,Math.min(1,(patch-.18)*1.65))*(1-.73*shadow);
+  const intensity=2.15*light;
+  const drift=broad*tau,dx=Math.cos(drift)*1.65,dy=Math.sin(drift)*1.65;
+  const offset=row*cols+col;
+  for(let f=0;f<field.length;f++){
+   const tx=((Math.floor(u+dx*cos[f]-dy*sin[f])%size)+size)%size;
+   const ty=((Math.floor(v+dy*cos[f]+dx*sin[f])%size)+size)%size;
+   field[f][offset]=Math.max(0,Math.min(8,Math.round(tone+caustic[ty*size+tx]*intensity)));
+  }
+ }
+ return field;
+}
+function roughen(pts,step,jitter){
+ const out=[];for(let i=0;i<pts.length;i++){
+  const [x,y]=pts[i],[nx,ny]=pts[(i+1)%pts.length],d=Math.hypot(nx-x,ny-y),n=Math.ceil(d/step);
+  for(let j=0;j<n;j++){const t=j/n,off=j?between(-jitter,jitter):0;out.push([x+(nx-x)*t-(ny-y)*off/d,y+(ny-y)*t+(nx-x)*off/d])}
+ }return out;
+}
+function tree(c,x,y,size){
+ const pts=[];for(let a=0;a<tau;a+=.36){const r=size*between(.78,1.08);pts.push([x+Math.cos(a)*r,y+Math.sin(a)*r*.76])}
+ polygon(c,pts.map(([x,y])=>[x+size*.8,y+size*.9]),'#41525c64');polygon(c,pts,choose(['#526957','#526251','#65755d','#68765e']));
+ for(let i=0;i<size*2.3;i++){
+  const a=between(0,tau),r=Math.sqrt(rand())*size*.85;
+  rect(c,x+Math.cos(a)*r-1,y+Math.sin(a)*r*.7-1,between(1,3),between(.7,1.7),choose(['#95a18396','#829279','#455a4c99','#b2ae8380']));
+ }
+}
+function building(c,x,y,w,h,rise,roof='#c2bca9'){
+ polygon(c,[[x,y],[x+w,y],[x+w+rise+7,y+rise+8],[x+rise+6,y+h+rise+8],[x,y+h]],'#44546262');
+ rect(c,x,y,w,h,'#958c7d');
+ polygon(c,[[x+w,y],[x+w,y+h],[x+w-3,y+h+rise],[x+w-3,y+rise]],'#8d897c');
+ polygon(c,[[x,y+h],[x+w,y+h],[x+w-3,y+h+rise],[x-3,y+h+rise]],'#b0a48d');
+ rect(c,x,y,w,h,roof);line(c,[[x,y+h],[x,y],[x+w,y]],'#e1d9bd',1.3);
+ for(let col=4;col<w-2;col+=5.4)rect(c,x+col-2,y+h+1.5,2,Math.max(1,rise*.48),'#5d6862');
+}
+function island(){
+ const c=base;c.save();c.translate(1090,-540);c.rotate(.36);
+ const rim=roughen([[-159,3],[-147,-11],[-126,-19],[-111,-33],[-70,-35],[-45,-44],[-14,-48],[24,-43],[63,-33],[91,-26],[114,-8],[146,0],[155,12],[131,22],[98,23],[84,34],[47,43],[15,45],[-22,39],[-55,45],[-88,38],[-106,29],[-142,22]],4,1.8);
+ path(c,rim,true);c.lineJoin='round';for(const [w,col] of [[18,'#adc5b946'],[9,'#dbe2ca85'],[3,'#ebe5ca']]){c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+ polygon(c,rim,'#a19c87');c.save();path(c,rim,true);c.clip();
+ for(let i=0;i<5800;i++){
+  const x=between(-168,161),y=between(-52,50),r=between(.65,3);
+  polygon(c,[[x,y],[x+r*2,y-1],[x+r,y+r],[x-1,y+r*.6]],choose(['#b5b699','#647566','#808772','#c3bca0','#8f947a','#78856f']));
+ }
+ const terrace=rim.map(([x,y])=>[x*.90,y*.80-2]);polygon(c,terrace,'#999f84');
+ for(let i=0;i<1500;i++){const x=between(-150,150),y=between(-50,50);rect(c,x,y,between(1,4),1,choose(['#bfb79499','#69785d77','#d1c8a777']))}
+ line(c,[[-132,12],[-77,25],[-29,26],[36,23],[86,9],[121,6]],'#c7bea1',4.5);
+ for(let i=0;i<95;i++){const x=between(-130,119),y=between(-36,34);if(Math.abs(x)<68&&Math.abs(y)<20)continue;tree(c,x,y,between(2,5.3))}
+ building(c,-115,-11,27,12,4,'#b1a48d');building(c,-101,5,23,9,4);
+ building(c,-78,-20,18,16,3,'#999483');
+ building(c,-59,-19,110,27,9,'#d1cbbb');
+ rect(c,-56,-16,103,20,'#b8b7ab');rect(c,-52,-13,95,13,'#c8c5b7');
+ for(let x=-48;x<40;x+=8){rect(c,x,-11,3.5,3,'#929a91');rect(c,x,-10,2,1,'#e0d6bd')}
+ building(c,-35,-24,13,6,2,'#bab5a7');building(c,54,-17,21,24,6,'#bcb6a7');
+ building(c,70,13,17,11,4,'#c7bda3');building(c,90,-7,12,17,4,'#b9aa97');
+ // The lighthouse casts a longer shadow than the low cellhouse roof.
+ line(c,[[44,18],[62,37]],'#50606882',5);dot(c,44,17,4.4,'#aaa58f',3);
+ polygon(c,[[40.5,17],[47,17],[44,-4],[41.7,-4]],'#e2d7b7');rect(c,41,-5,4,4,'#4c5752');dot(c,43,-5.5,3.2,'#ddd6b8',1.6);
+ c.restore();
+ for(const [x,y] of rim){if(rand()<.60){dot(c,x+between(-5,5),y+between(-4,4),between(.6,2),'#dfdfc9a1',.8)}}
+ c.restore();
+}
+// A continuous street grid sits behind the curved waterfront. Parallel rows of
+// narrow Victorian lots, occasional courtyards and trees give it a readable scale.
+function city(c){
+ const previousSeed=seed;
+ const inland=new Path2D('M -14000 2130 L -4500 680 Q -2600 555 -1820 515 L -1360 505 L -1170 491 Q -850 467 -650 483 L -390 480 L -230 465 L -80 455 L 142 525 L 340 555 L 469 550 Q 590 607 689 580 Q 794 566 866 487 L 928 426 L 1050 418 L 1260 438 L 1470 454 L 1670 480 L 1850 535 L 2080 601 Q 2390 730 2550 959 Q 2800 1290 2860 1709 L 3170 2710 L 4370 14000 L -14000 14000 Z');
+ c.save();c.clip(inland);c.fillStyle='#b0aea0';c.fill(inland);
+ c.translate(690,615);c.rotate(-.105);
+ const roofs=['#b6b2a8','#cec4b5','#aa9c8c','#dad0ba','#b6aaa3','#c6b8a4','#a4a8a1','#b4a498','#c6c4b8'];
+ const inverse=c.getTransform().inverse();
+ const corners=[[0,0],[width,0],[0,height],[width,height]].map(([x,y])=>inverse.transformPoint({x,y}));
+ const xs=corners.map(p=>p.x/83),ys=corners.map(p=>p.y/55);
+ for(let row=Math.floor(Math.min(...ys))-1;row<=Math.ceil(Math.max(...ys));row++)
+ for(let col=Math.floor(Math.min(...xs))-1;col<=Math.ceil(Math.max(...xs));col++){
+  seed=hash(col+52,row-73);
+  const x=col*83,y=row*55;
+  const avenue=row%4===0?5:2,street=col%6===0?5:2;
+  rect(c,x+street,y+avenue,79-street,51-avenue,'#d1c8b6');
+  rect(c,x+street+2,y+avenue+2,75-street,47-avenue,choose(['#b4b29b','#a4ad91','#b7b399','#b5af9e']));
+  if(rand()<.085){
+   for(let i=0;i<16;i++)tree(c,x+between(11,69),y+between(11,41),between(3,7));
+   line(c,[[x+8,y+44],[x+35,y+27],[x+72,y+10]],'#d3cbb2',2);
+   continue;
+  }
+  for(const side of [0,1]){
+   let lot=x+street+4;
+   while(lot<x+69){
+    const w=Math.min(between(9,24),x+75-lot),h=between(11,18);
+    const top=side?y+48-h:y+avenue+4;
+    building(c,lot,top,w,h,between(1.5,3.8),choose(roofs));
+    if(w>12)line(c,[[lot+2,top+h*.45],[lot+w-2,top+h*.45]],'#96968e',1.1);
+    rect(c,lot+2,top+2,2,2,'#838482');
+    lot+=w+between(1,3);
+   }
+  }
+  if(rand()<.70)tree(c,x+between(17,65),y+26,between(3,5));
+ }
+ c.restore();seed=previousSeed;
+}
+function landmarks(c){
+ // Ghirardelli Square's brick courtyards and clock tower above the beach.
+ c.save();c.translate(595,680);c.rotate(-.105);
+ rect(c,-58,-30,113,54,'#c6b399');
+ for(const [x,y,w,h] of [[-58,-30,110,12],[-55,-11,15,33],[-25,10,71,12],[32,-10,16,19]]){
+  building(c,x,y,w,h,5,'#ad9082');
+  line(c,[[x+2,y+h/2],[x+w-2,y+h/2]],'#d5bda4',2);
+ }
+ building(c,-46,5,13,13,8,'#9b8377');
+ polygon(c,[[-48,5],[-40,-4],[-31,5],[-39,8]],'#a47865');
+ c.restore();
+ // Lombard Street's switchbacks between garden beds on Russian Hill.
+ c.save();c.translate(453,907);c.rotate(-.105);rect(c,-30,-7,94,50,'#91a080');
+ const bends=[[-32,14],[-19,13],[-13,1],[-5,32],[4,1],[13,32],[22,1],[31,32],[40,1],[48,27],[54,15],[66,15]];
+ line(c,bends,'#d7c6a7',4);
+ for(let i=0;i<19;i++)tree(c,between(-25,59),choose([-2,38]),between(2,4));
+ c.restore();
+ // Tree-covered Telegraph Hill and the pale fluted shaft of Coit Tower.
+ c.save();c.translate(1626,930);c.rotate(-.2);
+ dot(c,0,0,80,'#949f85',43);
+ for(let i=0;i<136;i++){
+  const a=between(0,tau),r=Math.sqrt(rand());
+  tree(c,Math.cos(a)*74*r,Math.sin(a)*37*r,between(3,7));
+ }
+ dot(c,0,0,21,'#cabda5',12);line(c,[[0,1],[18,23],[30,32]],'#737c778c',8);
+ polygon(c,[[-5,2],[5,2],[4,-30],[-4,-30]],'#dcd4bd');
+ rect(c,1,-29,2,31,'#a5a59d');rect(c,-5,-31,10,5,'#c4c2b1');
+ for(let x=-3;x<5;x+=3)rect(c,x,-30,1.3,3,'#727e78');
+ c.restore();
+}
+function shore(){
+ const c=base;
+ const coast=new Path2D('M -14000 2100 L -4500 650 Q -2600 525 -1820 485 L -1360 475 L -1170 461 Q -850 437 -650 453 L -380 459 L -251 451 L -187 438 L -81 436 Q 10 452 58 478 L 125 491 L 185 485 Q 233 477 268 493 L 324 510 Q 361 520 393 516 Q 440 515 463 529 Q 501 515 528 535 Q 590 568 652 557 Q 740 550 789 512 Q 850 469 866 431 L 923 404 L 982 394 L 1046 400 L 1098 407 L 1150 411 L 1215 410 L 1284 418 L 1395 425 L 1479 429 L 1572 445 L 1668 455 L 1771 487 L 1880 508 L 2070 565 Q 2420 701 2580 940 Q 2830 1280 2890 1700 L 3200 2700 L 4400 14000 L -14000 14000 Z');
+ c.lineWidth=8;c.strokeStyle='#d2d8ba9c';c.stroke(coast);c.fillStyle='#d5c5a3';c.fill(coast);
+ c.save();c.clip(coast);
+ for(let i=0;i<19000;i++){const x=between(-380,2070),y=between(398,716);rect(c,x,y,between(.5,2),1,choose(['#ac9f815c','#e8d7b082','#a9a88a5c']))}
+ const promenade=new Path2D('M -380 469 L -251 461 L -187 448 L -82 446 Q 10 462 58 488 L 125 503 L 185 496 Q 233 488 266 504 L 323 522 Q 370 536 395 528 Q 448 525 480 536 Q 503 537 523 547 Q 607 590 686 568 Q 801 548 859 474 Q 875 448 884 433 L 983 404 L 1099 417 L 1151 421 L 1215 420 L 1395 435 L 1480 439 L 1572 455 L 1668 465 L 1771 497 L 1880 518 L 2070 575');
+ c.strokeStyle='#9b9783';c.lineWidth=11;c.stroke(promenade);c.strokeStyle='#c8c2ae';c.lineWidth=7;c.stroke(promenade);
+ city(c);
+ // At the wider scale the park and wharf blocks extend past both sides of the cove.
+ const park=new Path2D('M 125 510 Q 210 490 264 511 Q 325 541 390 536 L 445 542 L 397 600 L 309 615 L 125 570 Z');
+ c.fillStyle='#929e80';c.fill(park);
+ line(c,[[142,546],[220,533],[280,539],[333,562],[401,572]],'#cfc4a8',4);
+ for(let i=0;i<130;i++){
+  const x=between(137,420),y=between(500,609);
+  if(c.isPointInPath(park,...project(x,y)))tree(c,x,y,between(3,7));
+ }
+ // Lawn sits behind the beach, following the public promenade.
+ const lawn=new Path2D('M 380 620 Q 475 531 515 555 Q 606 599 692 576 Q 774 558 823 518 L 840 544 Q 744 609 630 616 Z');
+ c.fillStyle='#8d9b79';c.fill(lawn);
+ for(let i=0;i<750;i++){const x=between(430,824),y=between(554,608);if(c.isPointInPath(lawn,...project(x,y)))rect(c,x,y,2,1,choose(['#a7ad8b','#798e72']))}
+ for(let i=0;i<42;i++){const x=between(410,825),y=between(534,610);if(c.isPointInPath(lawn,...project(x,y)))tree(c,x,y,between(3.7,7.6))}
+ // The long curved roof and terraces of the Maritime Museum face the beach.
+ c.save();c.translate(730,570);c.rotate(-.28);
+ building(c,-37,-3,70,12,5,'#d3cebb');building(c,-28,-7,51,9,4,'#e0d9c6');building(c,-17,-10,27,7,3,'#d8d3c0');
+ for(let x=-24;x<=16;x+=6)rect(c,x,-6,4,1.5,'#98a39a');
+ c.restore();
+ c.save();c.translate(847,532);c.rotate(-.55);
+ building(c,-25,-11,57,16,6,'#c9c2ae');building(c,-16,-15,39,8,3,'#d2cbb6');
+ for(let row=0;row<2;row++)for(let col=0;col<5;col++){const x=39+col*18,y=-35+row*26;building(c,x,y,15,between(13,19),4,choose(['#b3ad9e','#c0af98','#c6bcaa']))}
+ c.restore();landmarks(c);c.restore();
+ // Municipal Pier curves around the cove; Hyde Street Pier flanks its eastern entrance.
+ const pier=new Path2D('M 482 536 C 453 505 458 474 478 451 C 497 428 540 417 565 419 L 586 420');
+ c.save();c.translate(5,6);c.lineWidth=10;c.strokeStyle='#44647188';c.stroke(pier);c.restore();
+ for(const [w,col] of [[10,'#817f72'],[7.5,'#d0cbbb'],[.7,'#a9a494']]){c.strokeStyle=col;c.lineWidth=w;c.stroke(pier)}
+ for(let i=0;i<12;i++){const a=2.94+i*.095;const x=557+99*Math.cos(a),y=491+71*Math.sin(a);if(i%2===0)dot(c,x,y,1,'#a8a89b')}
+ function wharf(x,y,a,len,w){c.save();c.translate(x,y);c.rotate(a);rect(c,3,4,len,w,'#435f6b80');rect(c,0,0,len,w,'#c4baa4');for(let i=2;i<len;i+=3)rect(c,i,0,.6,w,'#948e7e90');line(c,[[0,0],[len,0]],'#e5d8bf',1);c.restore()}
+ wharf(932,416,-2.30,110,11);wharf(954,404,-2.29,90,8);
+ // Finger piers and low sheds carry the eastern waterfront into the frame.
+ for(const [x,y,len,w] of [[-216,451,113,25],[-142,445,109,25],[-63,443,99,23],[1050,402,54,17],[1175,412,79,20],[1270,419,61,17],[1350,425,63,18],[1450,430,89,25],[1580,450,88,27],[1730,480,70,26],[1890,518,88,22]]){
+  wharf(x,y,-1.8,len,w);
+  c.save();c.translate(x,y);c.rotate(-1.8);building(c,5,3,len-13,w-6,3,'#b7b5a8');c.restore();
+ }
+ // A moored two-masted vessel beside the wharf.
+ c.save();c.translate(877,371);c.rotate(-2.30);polygon(c,[[-27,-4],[-12,-6],[16,-5],[32,0],[14,5],[-23,4]],'#4c5754');polygon(c,[[-24,-2],[-10,-4],[15,-3],[26,0],[13,3],[-22,3]],'#c5b496');
+ for(const x of [-12,10]){line(c,[[x-7,-4],[x,0],[x+8,5]],'#726e5f',.8);line(c,[[x,0],[x-4,-13]],'#635f54',1.2);line(c,[[x-10,0],[x-4,-13],[x+10,0]],'#85857a',.6)}
+ c.restore();
+}
+function buoy(x,y){
+ const c=base;c.save();c.translate(x,y);dot(c,2.5,2,3.8,'#47696b88',1.5);
+ dot(c,0,0,2.5,'#b78b67',1.4);rect(c,-.65,-3.8,1.3,3.5,'#b37d59');dot(c,-.3,-3.7,.9,'#e6c59c',.6);c.restore();
+}
+// Sample the inked shoreline at the same resolution as the swimmer. Quantize
+// in RGB after applying the paper screen to terraces, trees, masonry and sand.
+const coastInks=[
+ [63,72,80],[77,86,83],[94,103,90],[111,120,102],[128,138,114],
+ [142,148,124],[153,150,132],[170,163,143],[184,176,155],
+ [198,188,169],[213,202,181],[228,217,197],[239,230,211],
+ [104,104,112],[127,125,128],[151,147,145],[173,166,157],
+ [144,119,102],[176,143,115]
+];
+let coast,waters,waterImage,waterColors,gleams,waterFrame=-1;
+function drawTerrain(){
+ seed=82366;
+base.save();base.translate(view.left+offsetX,view.top+offsetY);base.scale(view.scale,view.scale);
+island();shore();buoy(601,426);buoy(790,431);base.restore();
+const terrainPixels=base.getImageData(0,0,width,height).data;
+coast=land.createImageData(cols,rows);
+for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+ const i=((y*cell+1)*width+x*cell+1)*4, dest=(y*cols+x)*4;
+ if(!terrainPixels[i+3])continue;
+ const wx=x-offsetX/cell,wy=y-offsetY/cell;
+ const grain=threshold(wx,wy)*13+(hash(wx,wy)/4294967296-.5)*11;
+ const r=terrainPixels[i]+grain+3,g=terrainPixels[i+1]+grain,b=terrainPixels[i+2]+grain+4;
+ let ink=coastInks[0],best=Infinity;
+ for(const color of coastInks){
+  const dist=(color[0]-r)**2+(color[1]-g)**2*1.4+(color[2]-b)**2;
+  if(dist<best){best=dist;ink=color}
+ }
+ coast.data.set(ink,dest);coast.data[dest+3]=terrainPixels[i+3];
+}
+land.putImageData(coast,0,0);
+}
+// The curve is composed for this view. Its endpoints are the launch and beach.
+const route=[
+ [[1108,-484],[1101,-398],[1070,-307],[1034,-224]],
+ [[1034,-224],[998,-141],[949,-59],[906,24]],
+ [[906,24],[863,107],[821,194],[784,281]],
+ [[784,281],[747,368],[725,449],[749,534]]
+];
+function point(t,path=route){
+ const u=Math.min(1,Math.max(0,t))*path.length,i=Math.min(path.length-1,Math.floor(u));
+ const f=u-i,b=1-f,[p0,p1,p2,p3]=path[i];
+ const coord=k=>b*b*b*p0[k]+3*b*b*f*p1[k]+3*b*f*f*p2[k]+f*f*f*p3[k];
+ return project(coord(0),coord(1));
+}
+function position(t,path=route){const [x,y]=point(t,path),a=point(t-.001,path),b=point(t+.001,path);return {x,y,angle:Math.atan2(b[1]-a[1],b[0]-a[0])}}
+function buildGleams(){
+ const result=[];
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  const h=hash(x-offsetX/cell,y-offsetY/cell);
+  if(h%430===0&&coast.data[(y*cols+x)*4+3]<40)result.push({x,y,phase:(h&65535)/65536*tau,speed:.55+(h>>>16)/65536*.75});
+ }
+ return result;
+}
+function shimmer(seconds){
+ const index=Math.floor(seconds*5)%waters.length;
+ if(index!==waterFrame){
+  const frame=waters[index];
+  for(let i=0;i<frame.length;i++)waterColors[i]=seaRGBA[frame[i]];
+  water.putImageData(waterImage,0,0);waterFrame=index;
+ }
+ for(const g of gleams){
+  const glint=Math.sin(g.phase+seconds*g.speed);
+  if(glint>.88)rect(scene,g.x,g.y,glint>.993?2:1,1,glint>.976?'#d4d8c8':'#b0c3bf');
+ }
+}
+function gulls(seconds){
+ for(let i=0;i<2;i++){
+  const phase=seconds*.10+i*.33,x=Math.round((offsetX+710+Math.sin(phase)*70+i*20)/cell),y=Math.round((offsetY+126+Math.cos(phase)*22+i*6)/cell);
+  const lift=Math.sin(seconds*2.1+i)>0?1:0;
+  for(const [dx,dy] of [[-2,-lift],[-1,0],[0,1],[1,0],[2,-lift]]){
+   rect(scene,x+dx+5,y+dy+6,1,1,'#7b8e99');rect(scene,x+dx,y+dy,1,1,'#dfdeca');
+  }
+ }
+}
+// Draw each stroke pose on a transparent sprite sheet. Rotate by sampling
+// palette indices on the final pixel grid so limbs never acquire soft edges.
+const body=[
+ '        ddhhh      ',
+ '     ddhhhsshh     ',
+ '   ddhhssssssshccc ',
+ '  dddhssssssshtcCCc',
+ '  dddsssssssttgcCCC',
+ '   dddsssssssttgccc',
+ '     dddsssttt  tt ',
+ '        ddddd      '
+];
+const inks={d:'#474955',s:'#555361',h:'#73707a',t:'#bd927e',g:'#484954',c:'#b97f62',C:'#dfa17a',a:'#d1a68b',l:'#e3bda0',w:'#94a8ac'};
+const poses=[[7,-4,13,-3],[6,-3,12,-2],[3,-3,8,-2],[-2,-4,2,-3],[-5,-5,-10,-4],[-4,-7,-7,-9],[0,-8,3,-9],[5,-7,9,-5]];
+const spriteWidth=43,spriteHeight=25,originX=23,originY=12;
+function strokePose(frame){
+ const pixels=Array(spriteWidth*spriteHeight).fill(null);
+ function pixel(x,y,color){pixels[(originY+y)*spriteWidth+originX+x]=color}
+ function limb(x1,y1,x2,y2,color){
+  const steps=Math.max(Math.abs(x2-x1),Math.abs(y2-y1));
+  for(let i=0;i<=steps;i++){const x=Math.round(x1+(x2-x1)*i/steps),y=Math.round(y1+(y2-y1)*i/steps);pixel(x,y,color);pixel(x,y+1,color)}
+ }
+ for(const side of [-1,1]){
+  const kick=Math.round(1.4*Math.sin(frame*Math.PI/2+side*1.1));
+  limb(-4,side*2,-12,side*2+kick,'s');limb(-12,side*2+kick,-17,side*2+kick,'t');limb(-16,side*2+kick,-19,side*2+kick+1,'a');
+  const phase=(frame+(side>0?4:0))%8,[ex,ey,hx,hy]=poses[phase];
+  limb(1,side*2,ex,ey*-side,phase<4?'s':'h');limb(ex,ey*-side,hx,hy*-side,phase<4?'t':'a');
+  pixel(hx,hy*-side,phase<4?'a':'l');
+ }
+ body.forEach((row,y)=>[...row].forEach((ink,x)=>{if(ink!==' ')pixel(x-10,y-4,ink)}));
+ return pixels;
+}
+const strokes=poses.map((_,i)=>strokePose(i));
+const bubbles=Array.from({length:84},()=>({start:rand(),spread:between(-1,1),offset:between(0,3),bright:rand()}));
+function swimmer(progress,seconds){
+ const {x,y,angle}=position(progress),cx=Math.round(x/cell),cy=Math.round(y/cell);
+ const cs=Math.cos(angle),sn=Math.sin(angle);
+ const inkAt=(u,v,w,h,color)=>rect(scene,Math.round(cx+(u*cs-v*sn)*view.scale),Math.round(cy+(u*sn+v*cs)*view.scale),w,h,color);
+ for(const p of bubbles){
+  const age=(p.start+seconds*.57)%1;
+  const side=p.spread<0?-1:1,u=-13-age*25+p.offset,v=side*(2+age*(3+7*Math.abs(p.spread)))+Math.sin(age*6+p.offset)*1.3;
+  if(age>.62&&p.bright<.57)continue;
+  inkAt(u,v,age<.28&&p.bright>.45?2:1,1,age<.36?'#e5e5d2':age<.65?'#c0cfca':'#a4b8b8');
+ }
+ const frame=Math.floor(seconds*8.5)%strokes.length,sprite=strokes[frame];
+ for(let dy=-22;dy<=22;dy++)for(let dx=-22;dx<=22;dx++){
+  const sx=originX+Math.round((dx*cs+dy*sn)/view.scale),sy=originY+Math.round((-dx*sn+dy*cs)/view.scale);
+  if(sx<0||sx>=spriteWidth||sy<0||sy>=spriteHeight)continue;
+  if(sprite[sy*spriteWidth+sx])rect(scene,cx+dx+2,cy+dy+3,1,1,'#687e8e');
+ }
+ for(let dy=-22;dy<=22;dy++)for(let dx=-22;dx<=22;dx++){
+  const sx=originX+Math.round((dx*cs+dy*sn)/view.scale),sy=originY+Math.round((-dx*sn+dy*cs)/view.scale);
+  if(sx<0||sx>=spriteWidth||sy<0||sy>=spriteHeight)continue;
+  const ink=sprite[sy*spriteWidth+sx];if(ink)rect(scene,cx+dx,cy+dy,1,1,inks[ink]);
+ }
+ const entry=frame<4?-1:1;
+ if(frame%4<2){inkAt(13,entry*4,2,1,'#f0e9d7');inkAt(15,entry*3,1,1,'#d2d9cd')}
+}
+// Follow the beach, then the same curved Municipal Pier drawn in shore().
+const runToPier=[
+ [route[3][3],[717,556],[681,566],[644,567]],
+ [[644,567],[585,571],[551,540],[528,541]],
+ [[528,541],[509,533],[496,533],[482,536]],
+ [[482,536],[453,505],[458,474],[478,451]],
+ [[478,451],[497,428],[540,417],[565,419]],
+ [[565,419],[573,419],[579,420],[586,420]]
+];
+const coveBerth=[625,402],islandBerth=[1142,-423];
+const toIsland=[
+ [coveBerth,[693,402],[701,361],[723,297]],
+ [[723,297],[777,144],[852,-84],[926,-253]],
+ [[926,-253],[981,-382],[1043,-425],islandBerth]
+];
+const swimTime=22,runTime=3.1,boardTime=.55,returnTime=4.2,jumpTime=.85,clearTime=.5;
+const boarding=swimTime+runTime,departure=boarding+boardTime,arrival=departure+returnTime;
+const landed=arrival+jumpTime,lapTime=landed+clearTime;
+function ease(t){return t*t*(3-2*t)}
+function ferryState(t){
+ if(t<swimTime)return null;
+ if(t<departure){
+  const fadeIn=Math.min(1,(t-swimTime)/.6);
+  return {...position(0,toIsland),speed:0,alpha:ease(fadeIn)};
+ }
+ const u=Math.max(0,Math.min(1,(t-departure)/returnTime));
+ return {...position(ease(u),toIsland),speed:4*u*(1-u),alpha:1-ease(Math.max(0,Math.min(1,(t-landed)/clearTime)))};
+}
+// Draw the ferry at native pixel resolution, with an open teak stern deck,
+// a double row of cabin windows and a vermilion stripe at the waterline.
+function ferry(boat,time){
+ const c=scene;c.save();c.globalAlpha=boat.alpha;c.translate(Math.round(boat.x/cell),Math.round(boat.y/cell));c.rotate(boat.angle);
+ const wakeLength=boat.speed*34;
+ if(wakeLength>1){
+  for(let side of [-1,1])for(let i=0;i<42;i++){
+   const age=(i/42+time*.8)%1;
+   const x=-13-age*wakeLength,y=side*(2+age*(4+5*boat.speed))+Math.sin(i*2.4+age*9)*.75;
+   rect(c,x,y,age<.45?2:1,1,age<.33?'#e5e5d2':age<.67?'#bbcaca':'#9baeb5');
+  }
+ }
+ const hull=[[-14,-4],[5,-5],[11,-4],[16,-1],[16,1],[11,4],[5,5],[-14,4],[-16,2],[-16,-2]];
+ polygon(c,hull.map(([x,y])=>[x+1.5,y+2]),'#586f7d99');
+ polygon(c,hull,'#515c64');polygon(c,hull.map(([x,y])=>[x*.95,y*.85]),'#ded8bf');
+ rect(c,-12,-2.8,6.8,5.6,'#b89c7d');
+ rect(c,-5,-3.4,15,6.8,'#7e8f91');rect(c,-5,-2.2,15,4.4,'#e4decc');
+ for(let x=-4;x<10;x+=3){rect(c,x,-3.4,1.8,1.2,'#465f72');rect(c,x,2.2,1.8,1.2,'#465f72')}
+ rect(c,5,-2,2,4,'#b1c0bb');rect(c,-1,-1.4,2,2.8,'#a95f49');
+ line(c,[[-13,3.2],[4,3.8],[10,3]],'#b57461',1);
+ c.restore();
+}
+function aftDeck(boat){return [boat.x-9*cell*Math.cos(boat.angle),boat.y-9*cell*Math.sin(boat.angle)]}
+function transfer(from,to,t){
+ const u=ease(t);
+ return [from[0]+(to[0]-from[0])*u,from[1]+(to[1]-from[1])*u-4*Math.sin(Math.PI*u)];
+}
+function passenger([x,y]){
+ x=Math.round(x/cell);y=Math.round(y/cell);
+ rect(scene,x-1,y,3,3,'#474955');rect(scene,x-1,y-1,2,2,'#bd7654');rect(scene,x,y-1,1,1,'#e0a67d');
+}
+function runner({x,y,angle},time){
+ const c=scene,step=Math.sin(time*14),stride=Math.round(step*2);
+ c.save();c.translate(Math.round(x/cell),Math.round(y/cell));c.rotate(angle);
+ rect(c,-2,1,6,3,'#5c605965');
+ rect(c,-2+stride,-2,2,1,inks.s);rect(c,-2-stride,1,2,1,inks.s);
+ rect(c,-1-stride,-3,2,1,inks.t);rect(c,-1+stride,2,2,1,inks.t);
+ rect(c,-2,-1,4,3,inks.d);rect(c,0,-1,3,2,inks.c);rect(c,1,-1,2,1,inks.C);
+ c.restore();
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let elapsed=reduced.matches?swimTime*.45:0,frame=0,previous=null;
+function paint(){
+ const t=elapsed%lapTime,boat=ferryState(t);
+ const running=t>=swimTime&&t<boarding?position((t-swimTime)/runTime,runToPier):null;
+ let rider;
+ if(t<swimTime)rider=point(t/swimTime);
+ else if(running)rider=[running.x,running.y];
+ else if(t<departure)rider=transfer(point(1,runToPier),aftDeck(boat),(t-boarding)/boardTime);
+ else if(t<arrival)rider=aftDeck(boat);
+ else if(t<landed)rider=transfer(aftDeck(boat),point(0),(t-arrival)/jumpTime);
+ else rider=point(0);
+ const y=rider[1]-height/2,margin=Math.max(0,viewportHeight/2-75);
+ world.style.setProperty('--follow',Math.round(Math.max(-margin,Math.min(margin,y))-y)+'px');
+ scene.clearRect(0,0,cols,rows);shimmer(elapsed);gulls(elapsed);
+ if(boat)ferry(boat,elapsed);
+ if(t<swimTime)swimmer(t/swimTime,elapsed);
+ else if(running)runner(running,t-swimTime);
+ else passenger(rider);
+}
+function tick(now){
+ frame=0;if(reduced.matches||document.hidden)return;
+ const dt=previous===null?0:Math.min(.12,(now-previous)/1000);previous=now;
+ elapsed+=dt;paint();frame=requestAnimationFrame(tick);
+}
+function schedule(){
+ cancelAnimationFrame(frame);previous=null;
+ if(reduced.matches){elapsed=swimTime*.45;paint()}
+ else if(!document.hidden)frame=requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange',schedule);
+reduced.addEventListener('change',schedule);
+// CSS immediately crops this overscanned world. Rebuild only when the
+// viewport crosses a buffer boundary, keeping a two-CSS-pixel art grid.
+function resizeWorld(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ viewportHeight=h;
+ const nextW=Math.ceil((w+64)/256)*256,nextH=Math.max(768,Math.ceil((h+64)/192)*192);
+ if(nextW===width&&nextH===height){paint();return}
+ width=nextW;height=nextH;cols=width/cell;rows=height/cell;
+ const introSpace=document.documentElement.classList.contains('embed')?0:Math.min(120,Math.max(0,(width-900)*.25));
+ offsetX=width/2-510+introSpace;offsetY=height/2-300;
+ world.style.width=width+'px';world.style.height=height+'px';
+ terrain.width=width;terrain.height=height;
+ for(const layer of [water,land,scene]){layer.canvas.width=cols;layer.canvas.height=rows}
+ drawTerrain();gleams=buildGleams();waters=waterFrames();
+ waterImage=water.createImageData(cols,rows);waterColors=new Uint32Array(waterImage.data.buffer);waterFrame=-1;
+ paint();
+}
+let resizeFrame=0;
+new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(resizeWorld)}).observe(stage);
+resizeWorld();schedule();
+</script></body></html>
